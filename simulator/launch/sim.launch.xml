@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<launch>
+  <arg name="gui" default="true" description="Open the native MVSim window"/>
+  <arg name="sim_domain" default="42" description="DDS domain of MVSim and evaluator"/>
+  <arg name="training_domain" default="43" description="DDS domain of trainee algorithms"/>
+
+  <let name="headless" value="false"/>
+  <let name="headless" value="true" unless="$(var gui)"/>
+
+  <group>
+    <unset_env name="DISPLAY" if="$(var headless)"/>
+    <unset_env name="WAYLAND_DISPLAY" if="$(var headless)"/>
+    <set_env name="LIBGL_ALWAYS_SOFTWARE" value="true" if="$(var headless)"/>
+    <set_env name="EGL_PLATFORM" value="surfaceless" if="$(var headless)"/>
+    <node pkg="mvsim" exec="mvsim_node" name="mvsim" output="screen" on_exit="shutdown">
+      <env name="ROS_DOMAIN_ID" value="$(var sim_domain)"/>
+      <env name="MOONWAKE_MVSIM_DEFINITIONS" value="$(find-pkg-share mvsim)/definitions"/>
+      <param name="world_file" value="$(find-pkg-share moonwake_sim)/worlds/corridor_a.world.xml"/>
+      <param name="headless" value="$(var headless)" type="bool"/>
+      <param name="do_fake_localization" value="false"/>
+      <param name="publish_tf_odom2baselink" value="false"/>
+      <param name="publish_sensor_tf" value="false"/>
+      <param name="disable_sim_time_clock" value="false"/>
+      <param name="force_publish_vehicle_namespace" value="false"/>
+      <param name="realtime_factor" value="1.0"/>
+    </node>
+  </group>
+
+  <node pkg="moonwake_sim" exec="ros_interface" output="screen" on_exit="shutdown"
+        args="$(var sim_domain) $(var training_domain)"/>
+</launch>

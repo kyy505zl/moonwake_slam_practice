@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<vehicle:class xmlns:vehicle="urn:moonwake:mvsim" name="training_diff">
+  <dynamics class="differential">
+    <l_wheel pos="0 0.08" mass="0.1" width="0.03" diameter="0.066"/>
+    <r_wheel pos="0 -0.08" mass="0.1" width="0.03" diameter="0.066"/>
+    <chassis mass="1.0" zmin="0.045" zmax="0.17">
+      <shape><pt>-0.12 -0.075</pt><pt>0.12 -0.075</pt>
+             <pt>0.12 0.075</pt><pt>-0.12 0.075</pt></shape>
+    </chassis>
+    <controller class="twist_pid">
+      <KP>4.5</KP><KI>16</KI><KD>0</KD>
+      <max_torque>0.14</max_torque>
+      <enable_antiwindup>true</enable_antiwindup>
+      <V>0</V><W>0</W>
+    </controller>
+  </dynamics>
+  <friction class="default"><mu>0.8</mu><C_damping>0.01</C_damping></friction>
+
+  <include file="$env{MOONWAKE_MVSIM_DEFINITIONS}/velodyne-vlp16.sensor.xml"
+           sensor_name="vlp16" sensor_x="0.04" sensor_y="0" sensor_z="0.205"
+           sensor_yaw="0" sensor_pitch="0" sensor_roll="0"
+           sensor_rpm="600" vert_nrays="16" vert_fov_degrees="30"
+           sensor_std_noise="0.005" generate_intensity="true" max_range="30"/>
+  <include file="$env{MOONWAKE_MVSIM_DEFINITIONS}/imu.sensor.xml"
+           sensor_name="imu_link" sensor_x="0" sensor_y="0" sensor_z="0.10"
+           sensor_yaw="0" sensor_pitch="0" sensor_roll="0"
+           sensor_period_sec="0.01" sensor_measure_orientation="false"
+           sensor_angular_velocity_white_noise_std_noise="0.0002"
+           sensor_linear_acceleration_white_noise_std_noise="0.017"
+           sensor_angular_velocity_random_walk_std_noise="0"
+           sensor_linear_acceleration_random_walk_std_noise="0"
+           sensor_custom_visual="false"/>
+</vehicle:class>
