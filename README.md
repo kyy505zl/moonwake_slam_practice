@@ -23,7 +23,7 @@ docs/        宿主机复验记录
 ```bash
 sudo apt install git build-essential pkg-config python3-colcon-common-extensions \
   libtinyxml2-dev nlohmann-json3-dev ros-humble-ros-base ros-humble-launch-xml ros-humble-mvsim
-git clone https://github.com/moonwake-vision/moonwake_slam_practice.git
+git clone https://github.com/kyy505zl/moonwake_slam_practice.git
 cd moonwake_slam_practice
 source /opt/ros/humble/setup.bash
 colcon build --base-paths simulator --packages-select moonwake_sim --cmake-args -DCMAKE_BUILD_TYPE=Release
@@ -92,5 +92,7 @@ C++ 节点可用 `rclcpp::SensorDataQoS()` 订阅点云和 IMU，用可靠、`tr
 1. 启动走廊 A 后，用键盘让底盘前进、转弯和停车。在训练域中分别运行 `ros2 topic hz /points_raw` 和 `ros2 topic hz /imu/data`，确认数据持续到达。
 2. 在自己的 C++ ROS 2 包里订阅点云和 IMU，检查消息时戳及传感器到 `base_link` 的静态 TF。用 `use_sim_time:=true` 启动练习节点。
 3. 从空地图出发，选择一段含直行和转弯的路线。先实现轨迹估计和局部建图，保存点云地图及机器人轨迹，方便用同一路线重复检查。
+
+任务 3 的配置、固定路线和地图保存方式见 [KISS-ICP 建图](docs/task3-kiss-icp.md)。
 
 维护者可使用 [M0 复验记录](docs/m0.md) 检查软件渲染、点云、IMU 和录包。

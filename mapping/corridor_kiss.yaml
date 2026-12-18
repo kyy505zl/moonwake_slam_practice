@@ -1,0 +1,21 @@
+kiss_icp_node:
+  ros__parameters:
+    use_sim_time: true
+    # Keep odometry and the upstream local map in the same LiDAR-origin frame.
+    base_frame: ""
+    lidar_odom_frame: odom_lidar
+    publish_odom_tf: true
+    # The simulator already owns base_link -> vlp16_points.
+    invert_odom_tf: true
+    publish_debug_clouds: true
+
+    data:
+      # MVSim renders each scan from a single simulation state.
+      deskew: false
+      min_range: 0.3
+      max_range: 15.0
+    mapping:
+      voxel_size: 0.15
+    registration:
+      max_num_iterations: 60
+      max_num_threads: 2
