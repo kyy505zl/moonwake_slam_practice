@@ -10,7 +10,7 @@ KISS-ICP 输出 `/kiss/local_map` 和 `/kiss/odometry`，两者使用 `odom_lida
 
 ```bash
 sudo apt install libeigen3-dev libtbb-dev robin-map-dev ros-humble-sophus \
-  ros-humble-sensor-msgs-py python3-scipy
+  ros-humble-sensor-msgs-py python3-scipy python3-matplotlib
 git clone --branch v1.3.0 --depth 1 https://github.com/prbonn/kiss-icp.git ../kiss-icp
 source /opt/ros/humble/setup.bash
 colcon build --base-paths simulator ../kiss-icp/ros \
@@ -53,7 +53,17 @@ export ROS_LOCALHOST_ONLY=1 ROS_DOMAIN_ID=43
    python3 mapping/drive_corridor.py
    ```
 
-5. 路线结束后，在终端 B 按 Ctrl+C 保存，再关闭 C 和 A。输出目录中有 `local_map.pcd`（二进制 XYZ 点云）和 `base_trajectory.tum`（仿真秒、XYZ、四元数 XYZW）。保存时选择有对应位姿的最近地图帧，轨迹也截止到该帧。RViz 可设置 Fixed Frame 为 `odom_lidar`，添加 `/kiss/local_map`。保存后的 PCD 可用支持该格式的点云查看器打开。
+5. 路线结束后，在终端 B 按 Ctrl+C 保存，再关闭 C 和 A。输出目录中有 `local_map.pcd`（二进制 XYZ 点云）、`base_trajectory.tum`（仿真秒、XYZ、四元数 XYZW）和 `overhead.png`（点云与底盘轨迹的 XY 俯视图）。保存时选择有对应位姿的最近地图帧，轨迹也截止到该帧。RViz 可设置 Fixed Frame 为 `odom_lidar`，添加 `/kiss/local_map`。
+
+   ```bash
+   xdg-open runs/corridor-kiss/overhead.png
+   ```
+
+   已有 PCD 和 TUM 的目录可以直接补图，回放录包的结果也用同一条命令。绘图需要 `python3-matplotlib`。地图和轨迹会先落盘，绘图失败时可以用这条命令重试。
+
+   ```bash
+   python3 mapping/plot_run.py runs/corridor-kiss
+   ```
 
 ## 参数
 

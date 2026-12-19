@@ -2,6 +2,7 @@
 """Save a KISS-ICP local map snapshot and the matching base_link trajectory."""
 
 import argparse
+import sys
 from collections import deque
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -17,6 +18,8 @@ from scipy.spatial.transform import Rotation
 from sensor_msgs.msg import PointCloud2
 from sensor_msgs_py import point_cloud2
 from tf2_ros import Buffer, TransformException, TransformListener
+
+from plot_run import save_overhead
 
 
 MAP_FRAME = "odom_lidar"
@@ -122,6 +125,12 @@ class RunRecorder(Node):
             output.mkdir()
             result.rename(output)
         print(f"已保存 {len(points)} 个地图点、{len(trajectory)} 个底盘位姿至 {output}")
+        try:
+            print(f"已生成 {save_overhead(output)}")
+        except ImportError:
+            print("地图和轨迹已保存。安装 python3-matplotlib 后可用 mapping/plot_run.py 补图。", file=sys.stderr)
+        except (OSError, RuntimeError, ValueError) as error:
+            print(f"地图和轨迹已保存。生成俯视图失败：{error}", file=sys.stderr)
 
 
 def main():
